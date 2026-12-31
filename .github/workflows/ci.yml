@@ -29,7 +29,7 @@ permissions:
 jobs:
   validate:
     if: github.event_name == 'pull_request'
-    uses: schwannden/publishing-workflows/.github/workflows/validate.yml@8481ef28eecc7deca1e48306bee31683168aaee3
+    uses: schwannden/publishing-workflows/.github/workflows/validate.yml@16d2f184e40d6f22f7f417ca4b5e8a2b0b1b99a9
     with:
       worker: schwannden-resume
       hostname: resume.schwannden.com
@@ -38,7 +38,7 @@ jobs:
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    uses: schwannden/publishing-workflows/.github/workflows/deploy.yml@8481ef28eecc7deca1e48306bee31683168aaee3
+    uses: schwannden/publishing-workflows/.github/workflows/deploy.yml@16d2f184e40d6f22f7f417ca4b5e8a2b0b1b99a9
     with:
       worker: schwannden-resume
       hostname: resume.schwannden.com
@@ -54,7 +54,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: schwannden/publishing-workflows/.github/workflows/rollback.yml@8481ef28eecc7deca1e48306bee31683168aaee3
+    uses: schwannden/publishing-workflows/.github/workflows/rollback.yml@16d2f184e40d6f22f7f417ca4b5e8a2b0b1b99a9
     with:
       worker: schwannden-resume
       hostname: resume.schwannden.com
