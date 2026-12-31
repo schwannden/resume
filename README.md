@@ -2,7 +2,7 @@
 
 A sleek, modern resume website built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4. Perfect for creating a professional online presence with comprehensive resume data, speaking engagements, publications, and portfolio showcasing.
 
-The site exports to `out/`. The main workflow publishes static assets to a Cloudflare Worker. See [architecture](docs/architecture.md), [development](docs/development.md), [testing](docs/testing.md) and [publishing and Pages recovery](docs/publishing.md).
+The site exports to `out/`. The main workflow publishes static assets to a Cloudflare Worker. See [architecture](docs/architecture.md), [development](docs/development.md), [testing](docs/testing.md) and [publishing and recovery](docs/publishing.md).
 
 ## 🔗 Deep Wiki
 
@@ -25,7 +25,7 @@ The site exports to `out/`. The main workflow publishes static assets to a Cloud
 - **Frontend**: React 19, TypeScript
 - **Styling**: Tailwind CSS 4, shadcn/ui components
 - **Build Tool**: Turbopack (Next.js 16 fast refresh)
-- **Deployment**: Static assets with an owner-controlled Worker rollout
+- **Deployment**: Static assets on Cloudflare Workers
 - **Code Quality**: ESLint, Prettier, Husky + lint-staged
 
 ## 🚀 Quick Start
@@ -221,7 +221,7 @@ The project uses Tailwind CSS 4 with custom design tokens:
 
 ## Publishing
 
-The Worker serves `out/` directly. The owner controls rollout, domain binding and recovery. Follow the [publishing guide](docs/publishing.md) for the main workflow, production checks and recovery.
+The Worker serves `out/` at [resume.schwannden.com](https://resume.schwannden.com/). The owner controls domain binding and recovery. Follow the [publishing guide](docs/publishing.md) for the main workflow, production checks and recovery.
 
 ### Other hosts for template users
 

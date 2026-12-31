@@ -15,8 +15,8 @@
 2. On the Actions page run **Résumé checks and publishing** on **main**. Enter `schwannden-resume` as **worker**, the active deployment ID as **deployment**, the desired version ID as **version** and the successful main run ID holding its receipt as **run**.
 3. Check the newly created deployment and repeat the [public tests](testing.md). Stop on conflicting changes or failed recovery. Repair the source in a PR before resuming publication.
 
-## Initial migration and Pages recovery
+## Hosting history
 
-The owner or delegated operator controls the exact hostname. Preserve the last Pages deployment and verification records while testing the unbound Worker. Compare local validation, the deployed version and the prior site before switching DNS. Check TLS, decoded HTML, the contact address, redirects, analytics, static files and both browser sizes on the new origin. Retire Pages only after DNS convergence and healthy responses.
+On 2026-12-31 the Worker took over the original hostname. The [first release](https://github.com/schwannden/resume/actions/runs/52908165865), [rollback](https://github.com/schwannden/resume/actions/runs/52908538149) and [restoration](https://github.com/schwannden/resume/actions/runs/52908641361) all passed. GitHub Pages was retired after the binding, TLS, DNS convergence, decoded HTML and browser checks succeeded. Verification records remain in place.
 
-If the first binding fails, pause releases and confirm that Pages still serves the saved revision and claims the hostname. Remove just the new Worker binding and restore the previous DNS mapping. Never point a record at an unclaimed site. Verify HTTPS and content again. After retirement recover via Worker versions. Re-establishing Pages would require separate provisioning and a new domain check.
+Recover the site through Worker versions. A future move to another provider requires a separate rollout and verification of domain ownership before changing DNS.
