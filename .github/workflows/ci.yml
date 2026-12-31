@@ -29,7 +29,7 @@ permissions:
 jobs:
   validate:
     if: github.event_name == 'pull_request'
-    uses: schwannden/publishing-workflows/.github/workflows/validate.yml@16d2f184e40d6f22f7f417ca4b5e8a2b0b1b99a9
+    uses: schwannden/publishing-workflows/.github/workflows/validate.yml@ed77b11b8d6599d98079d6de31b417e72bef3b76
     with:
       worker: schwannden-resume
       hostname: resume.schwannden.com
@@ -38,7 +38,7 @@ jobs:
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    uses: schwannden/publishing-workflows/.github/workflows/deploy.yml@16d2f184e40d6f22f7f417ca4b5e8a2b0b1b99a9
+    uses: schwannden/publishing-workflows/.github/workflows/deploy.yml@ed77b11b8d6599d98079d6de31b417e72bef3b76
     with:
       worker: schwannden-resume
       hostname: resume.schwannden.com
@@ -54,7 +54,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: schwannden/publishing-workflows/.github/workflows/rollback.yml@16d2f184e40d6f22f7f417ca4b5e8a2b0b1b99a9
+    uses: schwannden/publishing-workflows/.github/workflows/rollback.yml@ed77b11b8d6599d98079d6de31b417e72bef3b76
     with:
       worker: schwannden-resume
       hostname: resume.schwannden.com
@@ -71,61 +71,29 @@ jobs:
   record:
     needs: publish
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.publish.outputs.outcome == 'verified'
-    runs-on: ubuntu-24.04
     permissions:
       contents: read
       deployments: write
-    steps:
-      - name: Record the verified release as a GitHub deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-          REF: ${{ github.sha }}
-          WORKER: ${{ needs.publish.outputs.worker }}
-          VERSION: ${{ needs.publish.outputs.version }}
-          DEPLOYMENT: ${{ needs.publish.outputs.deployment }}
-          RUN_URL: ${{ needs.publish.outputs.url }}
-          ENVIRONMENT_URL: https://resume.schwannden.com/
-        run: |
-          deployment=$(jq -n \
-            --arg ref "$REF" \
-            --arg description "Cloudflare Worker $WORKER version $VERSION deployment $DEPLOYMENT." \
-            '{ref: $ref, environment: "production", description: $description, production_environment: true, auto_merge: false, required_contexts: []}' \
-            | gh api "repos/$REPOSITORY/deployments" --method POST --input - --jq .id)
-          jq -n \
-            --arg description "Cloudflare Worker $WORKER version $VERSION verified." \
-            --arg environment_url "$ENVIRONMENT_URL" \
-            --arg log_url "$RUN_URL" \
-            '{state: "success", environment_url: $environment_url, log_url: $log_url, description: $description}' \
-            | gh api "repos/$REPOSITORY/deployments/$deployment/statuses" --method POST --input - --jq .state
+    uses: schwannden/publishing-workflows/.github/workflows/record.yml@ed77b11b8d6599d98079d6de31b417e72bef3b76
+    with:
+      worker: schwannden-resume
+      hostname: resume.schwannden.com
+      version: ${{ needs.publish.outputs.version }}
+      deployment: ${{ needs.publish.outputs.deployment }}
+      outcome: ${{ needs.publish.outputs.outcome }}
+      kind: release
 
-  record_restore:
+  record-restore:
     needs: rollback
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.rollback.outputs.outcome == 'verified'
-    runs-on: ubuntu-24.04
     permissions:
       contents: read
       deployments: write
-    steps:
-      - name: Record the verified restore as a GitHub deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-          REF: ${{ github.sha }}
-          WORKER: ${{ needs.rollback.outputs.worker }}
-          VERSION: ${{ needs.rollback.outputs.version }}
-          DEPLOYMENT: ${{ needs.rollback.outputs.deployment }}
-          RUN_URL: ${{ needs.rollback.outputs.url }}
-          ENVIRONMENT_URL: https://resume.schwannden.com/
-        run: |
-          deployment=$(jq -n \
-            --arg ref "$REF" \
-            --arg description "Restored Cloudflare Worker $WORKER version $VERSION deployment $DEPLOYMENT." \
-            '{ref: $ref, environment: "production", description: $description, production_environment: true, auto_merge: false, required_contexts: []}' \
-            | gh api "repos/$REPOSITORY/deployments" --method POST --input - --jq .id)
-          jq -n \
-            --arg description "Restored Cloudflare Worker $WORKER version $VERSION verified." \
-            --arg environment_url "$ENVIRONMENT_URL" \
-            --arg log_url "$RUN_URL" \
-            '{state: "success", environment_url: $environment_url, log_url: $log_url, description: $description}' \
-            | gh api "repos/$REPOSITORY/deployments/$deployment/statuses" --method POST --input - --jq .state
+    uses: schwannden/publishing-workflows/.github/workflows/record.yml@ed77b11b8d6599d98079d6de31b417e72bef3b76
+    with:
+      worker: schwannden-resume
+      hostname: resume.schwannden.com
+      version: ${{ needs.rollback.outputs.version }}
+      deployment: ${{ needs.rollback.outputs.deployment }}
+      outcome: ${{ needs.rollback.outputs.outcome }}
+      kind: restore
