@@ -8,6 +8,12 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+
+# Local Worker preview
+/.wrangler/
+.dev.vars*
 
 # next.js
 /.next/

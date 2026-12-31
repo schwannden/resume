@@ -7,6 +7,7 @@ import { siteConfig } from "../../resume.config"
 import { buildProfilePage } from "@/lib/structured-data"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: `${siteConfig.name} - ${siteConfig.title}`,
   description: siteConfig.description,
   keywords: siteConfig.seo.keywords,

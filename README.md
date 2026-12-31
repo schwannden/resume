@@ -1,6 +1,8 @@
 # Modern Resume Website Template
 
-A sleek, modern resume website built with Next.js 16, React 19.2, TypeScript, and Tailwind CSS 4 beta. Perfect for creating a professional online presence with comprehensive resume data, speaking engagements, publications, and portfolio showcasing.
+A sleek, modern resume website built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4. Perfect for creating a professional online presence with comprehensive resume data, speaking engagements, publications, and portfolio showcasing.
+
+The site exports to `out/`. The main workflow publishes static assets to a Cloudflare Worker. See [architecture](docs/architecture.md), [development](docs/development.md), [testing](docs/testing.md) and [publishing and Pages recovery](docs/publishing.md).
 
 ## 🔗 Deep Wiki
 
@@ -13,17 +15,17 @@ A sleek, modern resume website built with Next.js 16, React 19.2, TypeScript, an
 - **🎨 Modern Design**: Clean, professional design optimized for readability and ATS compatibility
 - **📊 Data-Driven**: Centralized content management with TypeScript interfaces
 - **🔍 SEO Optimized**: Comprehensive meta tags, Open Graph, Twitter Cards, and JSON-LD structured data
-- **🚀 Easy Deployment**: Automated GitHub Pages deployment with GitHub Actions
+- **🚀 Easy Deployment**: Local Worker preview of the static export
 - **♿ Accessible**: Built with accessibility best practices
-- **📄 PDF Download**: Direct resume PDF download capability
+- **📄 Markdown**: The full résumé is available at `/resume.md`
 
 ## 🛠️ Tech Stack
 
 - **Framework**: Next.js 16 with App Router
-- **Frontend**: React 19.2, TypeScript
-- **Styling**: Tailwind CSS 4 beta, shadcn/ui components
+- **Frontend**: React 19, TypeScript
+- **Styling**: Tailwind CSS 4, shadcn/ui components
 - **Build Tool**: Turbopack (Next.js 16 fast refresh)
-- **Deployment**: GitHub Pages with GitHub Actions
+- **Deployment**: Static assets with an owner-controlled Worker rollout
 - **Code Quality**: ESLint, Prettier, Husky + lint-staged
 
 ## 🚀 Quick Start
@@ -40,7 +42,9 @@ cd resume
 ### 2. Install Dependencies
 
 ```bash
-npm install
+# Node.js 24.18.0 and npm 11.16.0
+npm ci
+npx playwright install chromium
 ```
 
 ### 3. Configure Your Site (Important!)
@@ -104,10 +108,10 @@ For analytics and other services, create `.env.local`:
 cp .env.example .env.local
 ```
 
-Edit `.env.local`:
+For validation, also set the same public value in the shell so Playwright can check the built scripts. Skip this step for a build without analytics.
 
 ```bash
-NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX  # Your Google Analytics ID
+export NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX  # Your Google Analytics ID
 ```
 
 ### 6. Run Development Server
@@ -121,8 +125,11 @@ Visit [http://localhost:3000](http://localhost:3000) to see your resume website.
 ### 7. Build for Production
 
 ```bash
-npm run build
+npm run validate
+npm run preview
 ```
+
+Open [the local Worker](http://127.0.0.1:8787). Validation includes one production build.
 
 ## ✅ Customization Checklist
 
@@ -165,7 +172,7 @@ Contains:
 - **SEO Settings**: Keywords, Open Graph images, Twitter cards
 - **Analytics**: Google Analytics configuration
 - **Features**: Enable/disable dark mode, PDF download, speaking page, etc.
-- **Deployment**: Base path and asset prefix for GitHub Pages
+- **Deployment**: Keep the base path and asset prefix empty at the domain root
 - **Structured Data**: Current organization, expertise areas, featured works
 
 All metadata, structured data, and social links are generated from this single file.
@@ -188,7 +195,7 @@ Contains:
 
 ### Environment Variables (`.env.local`)
 
-For sensitive data that shouldn't be in Git:
+Public settings are embedded in the export. Keep credentials out of these variables.
 
 ```bash
 NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX  # Google Analytics (optional)
@@ -198,7 +205,7 @@ See `.env.example` for all available variables.
 
 ### Styling Customization
 
-The project uses Tailwind CSS 4 beta with custom design tokens:
+The project uses Tailwind CSS 4 with custom design tokens:
 
 - **Colors**: Modify theme colors in `tailwind.config.ts`
 - **Typography**: Update font families and sizes
@@ -212,65 +219,13 @@ The project uses Tailwind CSS 4 beta with custom design tokens:
 3. Build a new component in `src/components/sections/`
 4. Import and render in `src/app/page.tsx`
 
-## 🚀 Deployment
+## Publishing
 
-### Option 1: GitHub Pages (Free, Recommended)
+The Worker serves `out/` directly. The owner controls rollout, domain binding and recovery. Follow the [publishing guide](docs/publishing.md) for the main workflow, production checks and recovery.
 
-**Perfect for: Personal resume sites**
+### Other hosts for template users
 
-1. Fork this repository to your GitHub account
-2. Update `resume.config.ts` and `src/data/resume.ts` with your information
-3. Enable GitHub Pages in Settings → Pages
-4. Select "GitHub Actions" as the source
-5. Push to main branch - automatic deployment!
-
-**Your site will be at:** `https://yourusername.github.io/resume`
-
-**For subdirectory deployment** (e.g., `username.github.io/resume`):
-
-- Uncomment `basePath` and `assetPrefix` in `resume.config.ts`
-- Or set environment variables: `NEXT_PUBLIC_BASE_PATH=/resume`
-
-**Custom domain:**
-
-1. Add `CNAME` file to `/public/` with your domain
-2. Update `resume.config.ts` url to your custom domain
-3. Configure DNS A/CNAME records with your provider
-4. Enable custom domain in GitHub Pages settings
-
----
-
-### Option 2: Vercel (Free, Easy)
-
-**Perfect for: Fast deployment with preview links**
-
-1. Push your repo to GitHub
-2. Import to Vercel (vercel.com/new)
-3. Add environment variables if needed (`NEXT_PUBLIC_GA_ID`)
-4. Deploy!
-
----
-
-### Option 3: Netlify (Free, Easy)
-
-**Perfect for: Easy custom domain setup**
-
-1. Push your repo to GitHub
-2. Import to Netlify (netlify.com)
-3. Build command: `npm run build`
-4. Publish directory: `out`
-5. Deploy!
-
----
-
-### Option 4: Manual/Other Hosts
-
-```bash
-npm run build
-# Upload contents of 'out/' directory to your host
-```
-
-Works with: AWS S3, Azure Static Sites, Cloudflare Pages, DigitalOcean, etc.
+For an independent fork, import the repository into Vercel or Netlify and configure any public build inputs there. On Netlify use `npm run build` and publish `out`. For a manual static host, run the same build and upload the contents of `out/` with directory indexes and a custom 404 page enabled.
 
 ## 🔧 Troubleshooting
 
@@ -285,30 +240,13 @@ Check browser console for the specific missing field.
 ### Analytics Not Tracking
 
 1. Verify `.env.local` has `NEXT_PUBLIC_GA_ID` set
-2. Check you're in production mode (`npm run build && npm start`)
+2. Check you're in production mode (`npm run build && npm run preview`)
 3. Or set `enableInDev: true` in `resume.config.ts` for testing
 4. Check browser console for errors
 
-### GitHub Pages Shows 404
+### Unexpected 404
 
-1. Enable GitHub Pages in repository settings → Pages
-2. Set source to "GitHub Actions"
-3. Check that Actions workflow completed successfully
-4. If using custom path (e.g., `/resume`), update `resume.config.ts`:
-   ```typescript
-   deployment: {
-     basePath: "/resume",
-     assetPrefix: "/resume/",
-   }
-   ```
-
-### Custom Domain Not Working
-
-1. Verify `CNAME` file in `/public/` directory
-2. Update `resume.config.ts` url to your custom domain
-3. Check DNS settings are correct (A or CNAME records)
-4. Wait for DNS propagation (up to 48 hours)
-5. Test with `dig yourdomain.com` or `nslookup yourdomain.com`
+Check that `npm run build` exited successfully and the requested file exists under `out/`. Compare the URL in `npm run preview` with the [route list](docs/architecture.md). If only the public site fails, consult the [recovery guide](docs/publishing.md).
 
 ### Dark Mode Not Working
 
@@ -326,7 +264,7 @@ Review the console output - it will show which fields need attention. Update `re
 
 ### TypeScript Errors
 
-1. Run `npm run type-check` to see all errors
+1. Run `npm run typecheck` to see all errors
 2. Ensure all fields in `resume.config.ts` match the expected types
 3. Check `src/data/resume.ts` interfaces are correctly typed
 
@@ -338,36 +276,22 @@ If port 3000 is taken:
 npm run dev -- -p 3001  # Use port 3001 instead
 ```
 
-## 📱 Pages Structure
-
-- **`/`** - Main resume page with all sections
-- **`/speaking`** - Detailed speaking engagements and portfolio
-- **`/resume.pdf`** - Direct PDF download
-
-## 🛠️ Development Commands
+## Development commands
 
 ```bash
-# Start development server with Turbopack
 npm run dev
-
-# Build for production (static export)
 npm run build
-
-# Start production server (for local testing)
-npm start
-
-# Run ESLint
+npm run preview
 npm run lint
-
-# Format code with Prettier
 npm run format
-
-# Type checking
-npm run type-check
-
-# Setup git hooks
-npm run prepare
+npm run format:check
+npm run typecheck
+npm test
+npm run test:e2e
+npm run validate
 ```
+
+See [development](docs/development.md) for hooks and local setup and [testing](docs/testing.md) for browser prerequisites and screenshots.
 
 ## 📦 Project Structure
 
@@ -428,7 +352,7 @@ For major changes, please open an issue first to discuss what you would like to 
 
 ## 📄 License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+The project retains its [Apache License 2.0](LICENSE). See the [content guidance](CONTENT-LICENSE.md) and [third-party notices](THIRD-PARTY-NOTICES.md) before reusing material.
 
 ## 🙏 Acknowledgments
 
@@ -441,7 +365,7 @@ This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENS
 
 If you have questions or need help customizing this template:
 
-1. Check the [CLAUDE.md](CLAUDE.md) file for development guidance
+1. Check the [AGENTS.md](AGENTS.md) file for development guidance
 2. Review the [llms.txt](llms.txt) for project overview
 3. Open an issue in this repository
 4. Contact the maintainer

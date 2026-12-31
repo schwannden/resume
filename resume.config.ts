@@ -158,12 +158,7 @@ export const siteConfig = {
   // ============================================================================
 
   deployment: {
-    // GitHub Pages configuration
-    // Uncomment and update these when deploying to GitHub Pages at username.github.io/repo-name
-    // basePath: "/resume",
-    // assetPrefix: "/resume/",
-
-    // Leave empty for custom domain or username.github.io
+    // Serve the static export at the domain root.
     basePath: "",
     assetPrefix: "",
   },

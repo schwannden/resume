@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/resume",
+    "status": 301,
+    "location": "/resume/"
+  },
+  {
+    "path": "/resume/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/speaking",
+    "status": 301,
+    "location": "/speaking/"
+  },
+  {
+    "path": "/speaking/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/contributions",
+    "status": 301,
+    "location": "/contributions/"
+  },
+  {
+    "path": "/contributions/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/preview.png",
+    "status": 200,
+    "mime": "image/png"
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "mime": "text/plain"
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "mime": "application/xml"
+  },
+  {
+    "path": "/resume.md",
+    "status": 200,
+    "mime": "text/markdown"
+  },
+  {
+    "path": "/llms.txt",
+    "status": 200,
+    "mime": "text/plain"
+  },
+  {
+    "path": "/llms-full.txt",
+    "status": 200,
+    "mime": "text/plain"
+  }
+]

@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static export configuration for GitHub Pages deployment
+  // Export static assets for the Worker
   output: "export",
 
   // Disable image optimization for static export compatibility

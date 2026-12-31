@@ -7,6 +7,7 @@ import { PublicationList } from "@/components/sections/publication-list"
 import { Award } from "lucide-react"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/speaking/" },
   title: "Speaking & Publications - Schwannden Kuo",
   description:
     "Comprehensive speaking engagements, publications, and thought leadership contributions by Schwannden Kuo. Technical talks, blog posts, open source contributions, and industry recognition.",

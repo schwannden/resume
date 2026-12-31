@@ -13,6 +13,9 @@ export default [
     ignores: [
       ".next/**",
       "out/**",
+      ".wrangler/**",
+      "test-results/**",
+      "playwright-report/**",
       "node_modules/**",
       "*.tsbuildinfo",
       "next-env.d.ts",

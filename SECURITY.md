@@ -52,7 +52,7 @@ maintained on a best-effort basis.
 In scope:
 
 - Source code in this repository
-- The deployed site (GitHub Pages build of `main`)
+- The deployed site (static export of `main`)
 - Build / CI configuration (`.github/workflows/`)
 
 Out of scope:
