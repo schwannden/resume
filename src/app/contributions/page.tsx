@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { ExternalLink, GitBranch } from "lucide-react"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contributions/" },
   title: "Open Source Contributions - Schwannden Kuo",
   description:
     "Comprehensive open source contributions and community projects by Schwannden Kuo. GitHub projects, tools, and community initiatives spanning cloud native, DevOps, and data science ecosystems.",

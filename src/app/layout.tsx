@@ -27,7 +27,7 @@ export const metadata: Metadata = {
         type: "image/png",
       },
     ],
-    shortcut: "/favicon.ico",
+    shortcut: "/favicon.png",
   },
   keywords: siteConfig.seo.keywords,
   authors: [{ name: siteConfig.seo.author }],

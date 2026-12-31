@@ -6,7 +6,7 @@ Thank you for your interest in contributing to this modern resume website templa
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 24.18.0 and npm 11.16.0
 - Git
 - Basic knowledge of Next.js, React, and TypeScript
 
@@ -22,7 +22,8 @@ Thank you for your interest in contributing to this modern resume website templa
 2. **Install Dependencies**
 
    ```bash
-   npm install
+   npm ci
+   npx playwright install chromium
    ```
 
 3. **Start Development Server**
@@ -37,10 +38,7 @@ Thank you for your interest in contributing to this modern resume website templa
 Always run these commands to ensure code quality:
 
 ```bash
-npm run type-check    # TypeScript compilation
-npm run lint          # ESLint rules
-npm run format        # Prettier formatting
-npm run build         # Verify static export builds
+npm run validate      # Lint, formatting, types, Vitest, export and Playwright
 ```
 
 ### Making Changes
@@ -82,10 +80,10 @@ npm run build         # Verify static export builds
 
 ### Tech Stack
 
-- **Next.js 15**: React framework with App Router and static export
+- **Next.js 16**: React framework with App Router and static export
 - **React 19**: Frontend library with latest features
 - **TypeScript**: Type safety and developer experience
-- **Tailwind CSS 4 beta**: Utility-first CSS framework
+- **Tailwind CSS 4**: Utility-first CSS framework
 - **shadcn/ui**: Component library patterns
 - **Turbopack**: Fast development bundler
 
@@ -108,10 +106,10 @@ src/
 
 ### Important Configuration Files
 
-- `CLAUDE.md` - Development guidance for Claude Code
+- `AGENTS.md` - Repository guidance
 - `next.config.js` - Next.js configuration for static export
 - `tailwind.config.ts` - Tailwind CSS configuration
-- `.github/workflows/deploy.yml` - GitHub Actions deployment pipeline
+- `wrangler.json` - Static Worker settings
 
 ## 🎯 Contribution Areas
 
@@ -142,7 +140,7 @@ Create or improve components following these guidelines:
 ### 4. SEO and Performance
 
 - Enhance meta tags and structured data in `src/app/layout.tsx`
-- Optimize static generation for GitHub Pages
+- Optimize the static export
 - Improve Core Web Vitals scores
 - Add new JSON-LD structured data types
 
@@ -179,7 +177,7 @@ Create or improve components following these guidelines:
 ### Static Generation
 
 - Ensure all pages work with `output: "export"`
-- Test GitHub Pages compatibility
+- Test with local Wrangler using `npm run preview`
 - Verify no dynamic routes break static export
 - Maintain SEO optimization for static sites
 
@@ -192,7 +190,7 @@ Create or improve components following these guidelines:
 - [ ] Responsive design works on mobile/tablet/desktop
 - [ ] Static export builds successfully
 - [ ] Production build serves correctly
-- [ ] PDF download functionality works
+- [ ] Markdown and plain text downloads work
 - [ ] SEO meta tags are properly rendered
 - [ ] Accessibility standards are met
 
@@ -201,10 +199,7 @@ Create or improve components following these guidelines:
 Run before submitting PR:
 
 ```bash
-npm run type-check    # TypeScript compilation
-npm run lint          # ESLint rules
-npm run format        # Prettier formatting
-npm run build         # Production build
+npm run validate      # Lint, formatting, types, Vitest, export and Playwright
 ```
 
 ## 📤 Submitting Contributions
