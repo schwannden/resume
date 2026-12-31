@@ -143,7 +143,6 @@ Before deploying your resume site, make sure you've updated:
 - [ ] `resume.config.ts` - SEO keywords for your field
 - [ ] `src/data/resume.ts` - All resume content (experience, skills, education, etc.)
 - [ ] `public/preview.png` - Your social sharing image (1200x630px recommended)
-- [ ] `public/resume.pdf` - Your PDF resume (optional but recommended)
 
 ### Should Update
 
@@ -154,7 +153,7 @@ Before deploying your resume site, make sure you've updated:
 
 ### Optional Customization
 
-- [ ] `resume.config.ts` - Enable/disable features (dark mode, PDF download, etc.)
+- [ ] `resume.config.ts` - Enable/disable features (dark mode, speaking page, etc.)
 - [ ] `tailwind.config.ts` - Brand colors and typography
 - [ ] `src/components/` - Customize component styles
 
@@ -171,7 +170,7 @@ Contains:
 - **URLs**: Website, social media links (LinkedIn, GitHub, blog, etc.)
 - **SEO Settings**: Keywords, Open Graph images, Twitter cards
 - **Analytics**: Google Analytics configuration
-- **Features**: Enable/disable dark mode, PDF download, speaking page, etc.
+- **Features**: Enable/disable dark mode, speaking page, etc.
 - **Deployment**: Keep the base path and asset prefix empty at the domain root
 - **Structured Data**: Current organization, expertise areas, featured works
 

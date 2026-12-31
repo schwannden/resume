@@ -14,8 +14,8 @@ The AI agent only gets the context you are appending to the PRP and training dat
    - Identify files to reference in PRP
    - Note existing conventions to follow
    - Check test patterns for validation approach
-   - Use bun for package management
-   - We use turbopack, tailwind 4, react 19, next 15, shadcn ui
+   - Use npm for package management
+   - We use turbopack, tailwind 4, react 19, next 16, shadcn ui
 
 2. **External Research**
    - Search for similar features/patterns online

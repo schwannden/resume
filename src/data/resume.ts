@@ -1,5 +1,4 @@
 // Structured resume data for Schwannden Kuo
-// Extracted from resume.md
 
 export interface Experience {
   title: string

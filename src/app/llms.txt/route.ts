@@ -20,6 +20,7 @@ const body = [
   "## Pages",
   `- [Home](${SITE}/): Resume and professional portfolio`,
   `- [Speaking](${SITE}/speaking/): Talks, workshops, and corporate trainings`,
+  `- [Contributions](${SITE}/contributions/): Open source contributions and community work`,
   `- [Resume (markdown)](${SITE}/resume.md): Full resume in markdown form`,
   `- [Full content for agents](${SITE}/llms-full.txt): Complete profile for LLM consumption`,
   "",

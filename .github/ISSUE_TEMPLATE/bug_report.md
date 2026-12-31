@@ -29,9 +29,9 @@ If applicable, add screenshots to help explain your problem.
 
 ## Environment
 
-- **Node version**: [e.g. 22.18.0] (run `node --version`)
-- **npm version**: [e.g. 10.2.0] (run `npm --version`)
-- **Next.js version**: [e.g. 16.1.6] (check `package.json`)
+- **Node version**: [e.g. 24.18.0] (run `node --version`)
+- **npm version**: [e.g. 11.16.0] (run `npm --version`)
+- **Next.js version**: [e.g. 16.4.6] (check `package.json`)
 - **Browser**: [e.g. Chrome 120, Safari 17]
 - **OS**: [e.g. macOS 14, Windows 11, Ubuntu 22.04]
 
@@ -39,7 +39,7 @@ If applicable, add screenshots to help explain your problem.
 
 - Are you using `resume.config.ts` or modified version?
 - Any custom environment variables in `.env.local`?
-- Deployment platform: [GitHub Pages / Vercel / Netlify / Other]
+- Deployment platform: [Cloudflare Worker / Vercel / Netlify / Other]
 
 ## Error Messages
 

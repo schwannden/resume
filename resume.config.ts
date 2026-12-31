@@ -124,9 +124,6 @@ export const siteConfig = {
     // Enable/disable dark mode toggle
     darkMode: true,
 
-    // Show/hide PDF download button
-    pdfDownload: true,
-
     // Show/hide speaking page
     speakingPage: true,
 
@@ -169,7 +166,7 @@ export const siteConfig = {
 
   structuredData: {
     // Current organization
-    currentOrganization: "Ubiquiti",
+    currentOrganization: "Cresta",
 
     // Alumni organization
     alumniOrganization: "National Chiao Tung University",

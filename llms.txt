@@ -12,8 +12,8 @@ The site uses Next.js app router architecture with a static export to out/. Prof
 
 - **Data Layer**: Centralized resume data with TypeScript interfaces in `src/data/resume.ts`
 - **Components**: Reusable UI components following shadcn/ui patterns in `src/components/ui/`
-- **Pages**: Main resume page and dedicated speaking portfolio page
-- **Deployment**: Static Worker rollout and Pages recovery are documented in docs/publishing.md
+- **Pages**: Main resume page, speaking portfolio and open source contributions page
+- **Deployment**: Static Worker release and recovery are documented in docs/publishing.md
 - **Styling**: Tailwind CSS 4 with custom design system and professional typography
 
 ## Development Commands
@@ -38,10 +38,13 @@ The site uses Next.js app router architecture with a static export to out/. Prof
 ## Project Files
 
 - `AGENTS.md`: Canonical repository guidance
+- `docs/architecture.md`: Route behavior, static export settings and Worker asset configuration
+- `docs/publishing.md`: Release workflow, route checks and Worker recovery
 - `docs/theme.md`: Complete theme system implementation guidelines and best practices
 - `src/data/resume.ts`: Centralized resume data and TypeScript interfaces
 - `src/app/layout.tsx`: Root layout with SEO metadata and structured data
 - `src/app/page.tsx`: Main resume page
 - `src/app/speaking/page.tsx`: Speaking engagements portfolio
+- `src/app/contributions/page.tsx`: Open source contributions page
 - `next.config.js`: Next.js configuration for static export
 - `wrangler.json`: Static Worker configuration
