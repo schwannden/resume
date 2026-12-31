@@ -26,7 +26,7 @@ function hero(): string {
 }
 
 function experience(): string {
-  const lead = `${NAME}'s professional experience spans a decade across identity platforms, applied AI, and data products — currently leading SSO at Ubiquiti, previously Director of ML at MoBagel.`
+  const lead = `${NAME}'s professional experience spans a decade across identity platforms, applied AI, and data products — currently building production AI systems at Cresta, previously led SSO at Ubiquiti and was Director of ML at MoBagel.`
   const items = resumeData.experience.map((e) =>
     [
       `### ${e.title} — ${e.company} (${e.duration})`,

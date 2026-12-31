@@ -76,7 +76,7 @@ npm run validate      # Lint, formatting, types, Vitest, export and Playwright
 
 - **UI Components**: Reusable components in `src/components/ui/` following shadcn/ui patterns
 - **Section Components**: Specialized components in `src/components/sections/` for complex sections
-- **App Router**: Next.js 13+ app directory structure with layout.tsx and page.tsx
+- **App Router**: Next.js app directory structure with layout.tsx and page.tsx
 
 ### Tech Stack
 
@@ -94,7 +94,8 @@ src/
 ├── app/                    # Next.js App Router
 │   ├── layout.tsx         # Root layout with SEO metadata
 │   ├── page.tsx           # Main resume page
-│   └── speaking/page.tsx  # Speaking engagements portfolio
+│   ├── contributions/     # Open source contributions page
+│   └── speaking/          # Speaking engagements portfolio
 ├── components/
 │   ├── sections/          # Resume section components
 │   └── ui/               # Reusable UI components (Badge, Button, Card)
@@ -274,7 +275,7 @@ Include:
 ## 📞 Getting Help
 
 - Check existing issues and PRs first
-- Review [CLAUDE.md](CLAUDE.md) for development guidance
+- Review [AGENTS.md](AGENTS.md) for repository guidance
 - Review [llms.txt](llms.txt) for project overview
 - Open an issue for questions
 - Tag maintainers for urgent matters
