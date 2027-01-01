@@ -12,6 +12,7 @@ import {
   SheetTrigger,
   SheetClose,
 } from "@/components/ui/sheet"
+import { siteConfig } from "../../../resume.config"
 
 const navigationLinks = [
   {
@@ -70,10 +71,8 @@ export function MobileNav() {
         </div>
         <div className="mt-8 pt-6 border-t">
           <div className="flex flex-col gap-2 text-center">
-            <p className="text-sm text-muted-foreground">Schwannden Kuo</p>
-            <p className="text-xs text-muted-foreground">
-              Software and System Architect
-            </p>
+            <p className="text-sm text-muted-foreground">{siteConfig.name}</p>
+            <p className="text-xs text-muted-foreground">{siteConfig.title}</p>
             <div className="flex justify-center gap-4 mt-2">
               <a
                 href="mailto:schwannden@gmail.com"
