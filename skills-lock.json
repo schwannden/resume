@@ -1,9 +1,15 @@
 {
-  "version": 2,
   "skills": {
+    "publishing-analytics": {
+      "commit": "76a035cd2803127a0157635980e54168137e1613",
+      "computedHash": "82a5d5edd6cee75989b1b3e4c2f393a87181f7e4087443fda07db014e06a5323",
+      "skillPath": ".agents/skills/publishing-analytics/SKILL.md",
+      "source": "schwannden/site-infra",
+      "sourceType": "github"
+    },
     "publishing-development": {
-      "commit": "80b9db92bdd420bf1595f69ce5a39a76981d1c8e",
-      "computedHash": "b47a747d7322499a20073777bfccc6476230749efedecf70e1d78dfd01e844c6",
+      "commit": "76a035cd2803127a0157635980e54168137e1613",
+      "computedHash": "db13537b7bb2bf4032ce6894c6263f0662651539b13820993eaa130f8476ecbb",
       "skillPath": ".agents/skills/publishing-development/SKILL.md",
       "source": "schwannden/site-infra",
       "sourceType": "github"
@@ -22,5 +28,6 @@
       "source": "schwannden/site-infra",
       "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

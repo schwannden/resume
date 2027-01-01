@@ -4,7 +4,8 @@ import { lstatSync, readFileSync, readlinkSync, readdirSync, realpathSync } from
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const names = ['publishing-development', 'publishing-git', 'publishing-release'];
+export const names = ['publishing-development', 'publishing-git', 'publishing-release', 'publishing-analytics'];
+const required = ['publishing-development', 'publishing-git', 'publishing-release'];
 
 function regular(root, relative) {
   const file = join(root, relative);
@@ -59,7 +60,9 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const root = realpathSync.native(resolve('.'));
   const lock = JSON.parse(regular(root, 'skills-lock.json'));
   assert.equal(lock.version, 2);
-  for (const name of names) check(root, name, lock.skills[name]);
-  assert.equal(new Set(names.map((name) => lock.skills[name].source)).size, 1);
+  for (const name of required) check(root, name, lock.skills[name]);
+  const optional = names.filter((name) => !required.includes(name) && lock.skills[name]);
+  for (const name of optional) check(root, name, lock.skills[name]);
+  assert.equal(new Set([...required, ...optional].map((name) => lock.skills[name].source)).size, 1);
   console.log('Publishing skill files, links and lock verified offline.');
 }
