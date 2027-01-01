@@ -108,7 +108,7 @@ For analytics and other services, create `.env.local`:
 cp .env.example .env.local
 ```
 
-For validation, also set the same public value in the shell so Playwright can check the built scripts. Skip this step for a build without analytics.
+Production loads analytics only after a visitor accepts the consent notice. The gate respects Global Privacy Control and Do Not Track, stores the choice in the browser, and provides an Analytics settings control to change it. For validation, also set the same public value in the shell so Playwright can check the built scripts. Skip this step for a build without analytics.
 
 ```bash
 export NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX  # Your Google Analytics ID
@@ -200,6 +200,8 @@ Public settings are embedded in the export. Keep credentials out of these variab
 NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX  # Google Analytics (optional)
 ```
 
+When `NEXT_PUBLIC_GA_ID` is set in a production build, the site shows an opt-in notice before loading Google Analytics. Visitors can reopen the notice from the Analytics settings control.
+
 See `.env.example` for all available variables.
 
 ### Styling Customization
@@ -238,10 +240,11 @@ Check browser console for the specific missing field.
 
 ### Analytics Not Tracking
 
-1. Verify `.env.local` has `NEXT_PUBLIC_GA_ID` set
-2. Check you're in production mode (`npm run build && npm run preview`)
-3. Or set `enableInDev: true` in `resume.config.ts` for testing
-4. Check browser console for errors
+1. Accept analytics in the notice or reopen Analytics settings
+2. Verify `.env.local` has `NEXT_PUBLIC_GA_ID` set
+3. Check you're in production mode (`npm run build && npm run preview`)
+4. Or set `enableInDev: true` in `resume.config.ts` for testing
+5. Check browser console for errors
 
 ### Unexpected 404
 

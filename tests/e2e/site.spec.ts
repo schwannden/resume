@@ -1,6 +1,26 @@
 import { readFile, readdir } from "node:fs/promises"
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
 import { siteConfig } from "../../resume.config"
+
+const gaId = process.env.NEXT_PUBLIC_GA_ID
+
+async function dataLayerEntries(page: Page) {
+  return page.evaluate(() => {
+    const dataLayer =
+      (window as unknown as { dataLayer?: unknown[] }).dataLayer ?? []
+    return dataLayer.map((entry) => Array.from(entry as ArrayLike<unknown>))
+  })
+}
+
+function trackExternal(page: Page, baseURL: string) {
+  const origin = new URL(baseURL).origin
+  const external: string[] = []
+  page.on("request", (request) => {
+    const url = new URL(request.url())
+    if (url.origin !== origin) external.push(url.href)
+  })
+  return external
+}
 
 test.beforeEach(async ({ context, baseURL }) => {
   await context.route("**/*", (route) =>
@@ -109,16 +129,15 @@ for (const [path, heading] of Object.entries({
     expect(loaded).toContain("stylesheet")
     expect(loaded).toContain("script")
 
-    const id = process.env.NEXT_PUBLIC_GA_ID
-    if (id) {
-      await expect(page.locator("#_next-ga")).toHaveAttribute(
-        "src",
-        "https://www.googletagmanager.com/gtag/js?id=" + id
-      )
-      expect(await page.locator("#_next-ga-init").textContent()).toContain(id)
+    if (gaId) {
+      await expect(page.locator("[data-analytics-consent]")).toBeVisible()
+      await expect(page.locator("[data-analytics-settings]")).toBeHidden()
     } else {
-      await expect(page.locator("#_next-ga, #_next-ga-init")).toHaveCount(0)
+      await expect(page.locator("[data-analytics-consent]")).toHaveCount(0)
+      await expect(page.locator("[data-analytics-settings]")).toHaveCount(0)
     }
+    await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0)
+    expect(await dataLayerEntries(page)).toEqual([])
     await page.screenshot({ path: info.outputPath("page.png"), fullPage: true })
     expect(errors).toEqual([])
   })
@@ -161,19 +180,240 @@ test("keyboard navigation and saved accessibility settings", async ({
   await navigation.getByRole("link", { name: /^Speaking/ }).press("Enter")
   await expect(page).toHaveURL("/speaking/")
   await expect(page.locator("h1")).toHaveText("Speaking & Publications")
+})
 
-  const id = process.env.NEXT_PUBLIC_GA_ID
-  if (id) {
-    // The Google script is blocked. Next still queues route changes locally.
-    await expect
-      .poll(() =>
-        page.evaluate(() => {
-          const dataLayer = window.dataLayer ?? []
-          return dataLayer.map((entry) =>
-            Array.from(entry as ArrayLike<unknown>)
-          )
-        })
+test.describe("analytics consent", () => {
+  test("loads only after acceptance, strips query strings and leaves client navigation to enhanced measurement", async ({
+    page,
+    baseURL,
+    isMobile,
+  }) => {
+    test.skip(!gaId, "Set NEXT_PUBLIC_GA_ID to run analytics tests")
+    const origin = new URL(baseURL!).origin
+    const external = trackExternal(page, baseURL!)
+    await page.goto("/speaking/?q=secret-term#frag", {
+      referer: `${origin}/?q=previous-secret#frag`,
+    })
+
+    const notice = page.locator("[data-analytics-consent]")
+    await expect(notice).toBeVisible()
+    await expect(notice).toContainText(
+      "This site uses Google Analytics to understand how the site is used."
+    )
+    await expect(
+      notice.getByRole("button", { name: "Allow analytics" })
+    ).toBeVisible()
+    await expect(
+      notice.getByRole("button", { name: "Decline", exact: true })
+    ).toBeVisible()
+    const settings = page.locator("[data-analytics-settings]")
+    await expect(settings).toBeHidden()
+    await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0)
+    expect(await dataLayerEntries(page)).toEqual([])
+    expect(external).toEqual([])
+
+    await notice.getByRole("button", { name: "Allow analytics" }).click()
+    await expect(notice).toBeHidden()
+    await expect(settings).toBeVisible()
+    await page.waitForFunction(
+      () =>
+        (window as unknown as { __siteAnalyticsLoaded?: boolean })
+          .__siteAnalyticsLoaded === true
+    )
+    expect(
+      await page.evaluate(() => localStorage.getItem("site-analytics-consent"))
+    ).toBe("granted")
+    expect(external).toEqual([
+      `https://www.googletagmanager.com/gtag/js?id=${gaId}`,
+    ])
+
+    const entries = await dataLayerEntries(page)
+    const configs = entries.filter((entry) => entry[0] === "config")
+    expect(configs).toEqual([
+      [
+        "config",
+        gaId,
+        {
+          send_page_view: false,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          cookie_flags: "SameSite=Lax;Secure",
+        },
+      ],
+    ])
+    const pageViews = entries.filter(
+      (entry) => entry[0] === "event" && entry[1] === "page_view"
+    )
+    expect(pageViews).toHaveLength(1)
+    expect(pageViews[0]?.[2]).toMatchObject({
+      page_location: `${origin}/speaking/`,
+      page_referrer: `${origin}/`,
+    })
+    expect(JSON.stringify(entries)).not.toContain("secret-term")
+    expect(JSON.stringify(entries)).not.toContain("previous-secret")
+    expect(JSON.stringify(entries)).not.toContain("#frag")
+
+    if (isMobile) {
+      await page.getByRole("button", { name: "Open navigation menu" }).click()
+      await page
+        .getByRole("dialog")
+        .getByRole("link", { name: /^Contributions/ })
+        .click()
+    } else {
+      await page.getByRole("link", { name: "Community" }).first().click()
+    }
+    await expect(page).toHaveURL("/contributions/")
+    const afterNavigation = await dataLayerEntries(page)
+    expect(afterNavigation).toEqual(entries)
+    expect(JSON.stringify(afterNavigation)).not.toContain("page_path")
+    expect(
+      afterNavigation.filter(
+        (entry) => entry[0] === "event" && entry[1] === "page_view"
       )
-      .toContainEqual(["config", id, { page_path: "/speaking/" }])
-  }
+    ).toHaveLength(1)
+  })
+
+  test("never loads after decline and reopens settings to change the decision", async ({
+    page,
+    baseURL,
+  }) => {
+    test.skip(!gaId, "Set NEXT_PUBLIC_GA_ID to run analytics tests")
+    const external = trackExternal(page, baseURL!)
+    await page.goto("/")
+
+    const notice = page.locator("[data-analytics-consent]")
+    const settings = page.locator("[data-analytics-settings]")
+    await expect(notice).toBeVisible()
+    await notice.getByRole("button", { name: "Decline", exact: true }).click()
+    await expect(notice).toBeHidden()
+    await expect(settings).toBeVisible()
+    expect(
+      await page.evaluate(() => localStorage.getItem("site-analytics-consent"))
+    ).toBe("denied")
+    expect(
+      await page.evaluate(
+        (id) =>
+          (window as unknown as Record<string, unknown>)[`ga-disable-${id}`],
+        gaId!
+      )
+    ).toBe(true)
+    await page.waitForTimeout(200)
+    expect(external).toEqual([])
+    expect(await dataLayerEntries(page)).toEqual([])
+
+    await page.reload()
+    await expect(notice).toBeHidden()
+    await expect(settings).toBeVisible()
+    expect(
+      await page.evaluate(
+        (id) =>
+          (window as unknown as Record<string, unknown>)[`ga-disable-${id}`],
+        gaId!
+      )
+    ).toBe(true)
+    await page.waitForTimeout(200)
+    expect(external).toEqual([])
+
+    await settings.click()
+    await expect(notice).toBeVisible()
+    await expect(settings).toBeHidden()
+    await expect(
+      notice.getByRole("button", { name: "Allow analytics" })
+    ).toBeFocused()
+    await notice.getByRole("button", { name: "Allow analytics" }).click()
+    await expect(notice).toBeHidden()
+    await expect(settings).toBeVisible()
+    expect(
+      await page.evaluate(() => localStorage.getItem("site-analytics-consent"))
+    ).toBe("granted")
+    await page.waitForFunction(
+      (id) =>
+        (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] ===
+        false,
+      gaId!
+    )
+    expect(external).toEqual([
+      `https://www.googletagmanager.com/gtag/js?id=${gaId}`,
+    ])
+    expect(
+      (await dataLayerEntries(page)).filter(
+        (entry) => entry[0] === "event" && entry[1] === "page_view"
+      )
+    ).toHaveLength(1)
+
+    await settings.click()
+    await notice.getByRole("button", { name: "Decline", exact: true }).click()
+    await expect(notice).toBeHidden()
+    await expect(settings).toBeVisible()
+    expect(
+      await page.evaluate(() => localStorage.getItem("site-analytics-consent"))
+    ).toBe("denied")
+    expect(
+      await page.evaluate(
+        (id) =>
+          (window as unknown as Record<string, unknown>)[`ga-disable-${id}`],
+        gaId!
+      )
+    ).toBe(true)
+    expect(external).toHaveLength(1)
+  })
+
+  test("suppresses the notice and analytics for GPC and DNT", async ({
+    browser,
+    baseURL,
+  }) => {
+    test.skip(!gaId, "Set NEXT_PUBLIC_GA_ID to run analytics tests")
+    const origin = new URL(baseURL!).origin
+    const scripts: (() => void)[] = [
+      () => {
+        Object.defineProperty(navigator, "globalPrivacyControl", {
+          get: () => true,
+          configurable: true,
+        })
+      },
+      () => {
+        Object.defineProperty(navigator, "doNotTrack", {
+          get: () => "1",
+          configurable: true,
+        })
+      },
+    ]
+    for (const initScript of scripts) {
+      const context = await browser.newContext({ baseURL })
+      await context.addInitScript(initScript)
+      await context.route("**/*", (route) =>
+        new URL(route.request().url()).origin === origin
+          ? route.continue()
+          : route.abort()
+      )
+      const page = await context.newPage()
+      try {
+        const external = trackExternal(page, baseURL!)
+        await page.goto("/")
+        await expect
+          .poll(() =>
+            page.evaluate(
+              (id) =>
+                (window as unknown as Record<string, unknown>)[
+                  `ga-disable-${id}`
+                ],
+              gaId!
+            )
+          )
+          .toBe(true)
+        await expect(page.locator("[data-analytics-consent]")).toBeHidden()
+        await expect(page.locator("[data-analytics-settings]")).toBeHidden()
+        await page.waitForTimeout(200)
+        expect(external).toEqual([])
+        expect(await dataLayerEntries(page)).toEqual([])
+        expect(
+          await page.evaluate(() =>
+            localStorage.getItem("site-analytics-consent")
+          )
+        ).toBeNull()
+      } finally {
+        await context.close()
+      }
+    }
+  })
 })
