@@ -1,12 +1,11 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
-import { GoogleAnalytics } from "@next/third-parties/google"
-import { GoogleAnalyticsRouteTracker } from "@/components/analytics/ga"
-import { Suspense } from "react"
 import { Header } from "@/components/layout/header"
+import { AnalyticsConsent } from "@/components/analytics/consent"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { siteConfig } from "../../resume.config"
+import { parseGaId } from "@/lib/analytics"
 import { buildBaseGraph } from "@/lib/structured-data"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -61,6 +60,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  const gaId = parseGaId(siteConfig.analytics.googleAnalyticsId)
+
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body className={`${inter.className} antialiased`}>
@@ -70,15 +71,10 @@ export default function RootLayout({
             {children}
           </div>
         </ThemeProvider>
-        {siteConfig.analytics.googleAnalyticsId &&
+        {gaId &&
         (process.env.NODE_ENV === "production" ||
           siteConfig.analytics.enableInDev) ? (
-          <>
-            <GoogleAnalytics gaId={siteConfig.analytics.googleAnalyticsId} />
-            <Suspense fallback={null}>
-              <GoogleAnalyticsRouteTracker />
-            </Suspense>
-          </>
+          <AnalyticsConsent gaId={gaId} />
         ) : null}
         <script
           type="application/ld+json"

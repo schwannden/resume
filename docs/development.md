@@ -14,4 +14,6 @@ Open [the development server](http://localhost:3000). Next.js uses Turbopack by 
 
 The public GA4 measurement ID is a build input. Leave `NEXT_PUBLIC_GA_ID` unset for ordinary development. A value must be available to both the build and Playwright to validate analytics. Never put credentials in public variables.
 
+Production loads Google Analytics only after a visitor accepts the notice. The gate respects Global Privacy Control and Do Not Track, removes query strings and fragments from reported URLs, and stores the decision in `localStorage` under `site-analytics-consent`. The Analytics settings control reopens the notice so a visitor can change the decision.
+
 ESLint uses flat configuration, typed TypeScript rules, React Hooks, accessibility and Next.js checks. Prettier handles formatting. Husky runs lint-staged on commit. `npm run prepare` reinstalls hooks. The older `type-check` and `start` scripts delegate to `typecheck` and `preview`.

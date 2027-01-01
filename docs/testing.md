@@ -14,4 +14,4 @@ Playwright checks 301 slash redirects with and without queries, the résumé ali
 
 Full-page captures for each route and viewport go to `test-results/*/page.png`. Copy any evidence you need before rerunning. Playwright clears its output directory on each run.
 
-Browser requests outside the local origin are blocked. With no measurement ID, tests expect no GA4 scripts. To exercise the loader and queued page views locally, run `NEXT_PUBLIC_GA_ID=G-TEST000000 npm run validate` with a synthetic value. Rebuild without the test ID before using the export elsewhere.
+Browser requests outside the local origin are blocked. With no measurement ID, tests expect no consent notice and no GA4 scripts. To exercise the gate and loader locally, run `NEXT_PUBLIC_GA_ID=G-TEST000000 npm run validate` with a synthetic value. In that mode the browser tests accept or decline consent, check GPC and DNT refusal, reopen settings, and verify sanitized page views and the absence of duplicate route tracking. Rebuild without the test ID before using the export elsewhere.
