@@ -35,13 +35,20 @@ export interface GtagConfig {
   allow_google_signals: false
   allow_ad_personalization_signals: false
   cookie_flags: string
+  page_location?: string
+  page_referrer?: string
 }
 
-export function buildGtagConfig(): GtagConfig {
+export function buildGtagConfig(
+  pageLocation?: string,
+  pageReferrer?: string
+): GtagConfig {
   return {
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     cookie_flags: "SameSite=Lax;Secure",
+    ...(pageLocation ? { page_location: pageLocation } : {}),
+    ...(pageReferrer ? { page_referrer: pageReferrer } : {}),
   }
 }
