@@ -153,7 +153,16 @@ describe("analytics helpers", () => {
     expect(entries).toHaveLength(3)
     expect(entries[0]?.[0]).toBe("js")
     expect(entries[0]?.[1]).toBeInstanceOf(Date)
-    expect(entries[1]).toEqual(["config", "G-TEST1234", buildGtagConfig()])
+    expect(entries[1]).toEqual([
+      "config",
+      "G-TEST1234",
+      buildGtagConfig(
+        sanitizePageLocation(
+          "https://resume.schwannden.com/speaking/?q=secret#frag"
+        ),
+        sanitizePageLocation("https://ref.test/notes?token=abc#section")
+      ),
+    ])
     expect(entries[2]).toEqual([
       "event",
       "page_view",
@@ -172,12 +181,15 @@ describe("analytics helpers", () => {
   test("omits page_location and page_referrer when they cannot be sanitized", () => {
     const env = makeEnv({ href: "not a url", referrer: "javascript:alert(1)" })
     loadAnalytics("G-TEST1234", env.win, env.doc)
-    const view = dataLayerEntries(env.win).find(
+    const entries = dataLayerEntries(env.win)
+    const view = entries.find(
       (entry) => entry[0] === "event" && entry[1] === "page_view"
     )
     expect(view?.[2]).toEqual({
       page_title: "Speaking & Publications — Schwannden Kuo",
     })
+    const config = entries.find((entry) => entry[0] === "config")
+    expect(config?.[2]).toEqual(buildGtagConfig())
   })
 })
 

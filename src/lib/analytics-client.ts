@@ -68,11 +68,11 @@ export function loadAnalytics(
   }
   analyticsWindow.gtag = gtag
 
-  gtag("js", new Date())
-  gtag("config", id, buildGtagConfig())
-
   const pageLocation = sanitizePageLocation(win.location.href)
   const pageReferrer = sanitizePageLocation(doc.referrer)
+  gtag("js", new Date())
+  gtag("config", id, buildGtagConfig(pageLocation, pageReferrer))
+
   gtag("event", "page_view", {
     page_title: doc.title,
     ...(pageLocation ? { page_location: pageLocation } : {}),

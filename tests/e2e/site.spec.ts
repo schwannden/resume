@@ -238,6 +238,8 @@ test.describe("analytics consent", () => {
           allow_google_signals: false,
           allow_ad_personalization_signals: false,
           cookie_flags: "SameSite=Lax;Secure",
+          page_location: `${origin}/speaking/`,
+          page_referrer: `${origin}/`,
         },
       ],
     ])
