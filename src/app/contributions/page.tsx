@@ -124,7 +124,8 @@ export default function ContributionsPage() {
                                   href={contribution.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-blue-600 hover:text-blue-800 text-sm"
+                                  aria-label={`Open ${contribution.name}`}
+                                  className="text-primary hover:opacity-80 text-sm"
                                 >
                                   <ExternalLink className="w-4 h-4" />
                                 </a>

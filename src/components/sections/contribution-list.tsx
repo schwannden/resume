@@ -73,7 +73,7 @@ export function ContributionList({
   return (
     <>
       <div className="max-w-4xl mx-auto bg-card rounded-lg shadow-sm p-6">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
           <h3 className="text-2xl font-semibold text-card-foreground">
             {mode === "highlight"
               ? "Open Source Contributions"
@@ -82,7 +82,7 @@ export function ContributionList({
           {mode === "highlight" && (
             <a
               href="/contributions"
-              className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+              className="text-primary hover:underline text-sm font-medium"
             >
               View all contributions →
             </a>
@@ -135,7 +135,8 @@ export function ContributionList({
                               href={contribution.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-blue-600 hover:text-blue-800 flex-shrink-0"
+                              aria-label={`Open ${contribution.name}`}
+                              className="text-primary hover:opacity-80 flex-shrink-0"
                             >
                               <ExternalLink className="w-3 h-3" />
                             </a>
@@ -195,7 +196,8 @@ export function ContributionList({
                                 href={contribution.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-blue-600 hover:text-blue-800"
+                                aria-label={`Open ${contribution.name}`}
+                                className="text-primary hover:opacity-80"
                               >
                                 <ExternalLink
                                   className={
