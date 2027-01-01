@@ -1,3 +1,1 @@
-# Repository guidance
-
-Follow [AGENTS.md](AGENTS.md), the canonical repository instructions.
+@AGENTS.md

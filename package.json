@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run tests/unit",
     "test:e2e": "playwright test",
+    "prevalidate": "node .agents/skills/publishing-development/scripts/check.mjs",
     "validate": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run test:e2e"
   },
   "dependencies": {
