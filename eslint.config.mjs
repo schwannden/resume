@@ -147,6 +147,13 @@ export default [
     },
   },
 
+  {
+    name: "project/skill-verification",
+    files: [".agents/skills/publishing-development/scripts/check.mjs"],
+    languageOptions: { globals: { Buffer: "readonly" } },
+    rules: { "no-console": "off" },
+  },
+
   // Prettier integration (must be last)
   {
     name: "project/prettier",

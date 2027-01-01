@@ -7,3 +7,7 @@
 - Keep generated files, credentials and local paths out of source control. Test with local Wrangler. Publishing and domain binding require the owner's rollout decision. Follow [publishing](docs/publishing.md).
 
 See [architecture](docs/architecture.md), [development](docs/development.md) and [testing](docs/testing.md) for details.
+
+## Shared practices
+
+Work directly in `schwannden/resume`. Use [development](.agents/skills/publishing-development/SKILL.md) for implementation and tests, [Git](.agents/skills/publishing-git/SKILL.md) for commits and PRs, and [release](.agents/skills/publishing-release/SKILL.md) for CI and recovery. Local product rules take precedence. The committed skills work offline. Review upgrades with their links and `skills-lock.json`. `npm run validate` checks them locally before the project checks.
