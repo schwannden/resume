@@ -5,13 +5,13 @@ description: Verify, change or extend Google Analytics 4 and Search Console setu
 
 # Manage site analytics and Search Console
 
-Read the repository instructions, its publishing guide and its analytics tests before changing measurement. Use this skill for verification, new sites and configuration changes. Keep site code in its owning repository. Keep property inventory and provider evidence in the private workspace records.
+Read the repository instructions, its publishing guide and its analytics tests before changing measurement. Use this skill for verification, new sites and configuration changes. Keep site code in its owning repository. Keep property inventory and provider evidence out of site repositories.
 
 ## Property layout
 
 - Use one GA4 property per public site. Keep one account for the personal and Fruitful Tools sites and a separate account for the church service. Name the property and web stream after the primary hostname. Set the stream default URI to the live HTTPS URL. Use TWD and Asia/Taipei. Do not create properties for root 404 handlers, the login service or retired hosts.
 - In Search Console, keep one domain property per owned domain and one URL-prefix child property for each public hostname. Keep the existing church domain property. Add a child property only after its parent domain property is verified.
-- Link each GA4 web stream to the Search Console property for its exact hostname. Use the URL-prefix child when it exists. Use the church domain property for the church host. Leave the parent domain properties unlinked in GA4.
+- Link each GA4 web stream to the Search Console property for its exact hostname. Leave the parent domain properties unlinked in GA4.
 - Preserve DNS verification tokens that also support Google Workspace or other services. Never commit a raw token. Remove a token or a standalone site domain property only after its replacement verifies and no other service uses the token. Do not add a verification meta tag when the parent domain property already verifies the host.
 
 ## Shared GA4 baseline
@@ -26,7 +26,7 @@ Read the repository instructions, its publishing guide and its analytics tests b
 
 ## Consent and site code
 
-- Keep the consent gate opt-in. Do not load gtag or any analytics script before explicit acceptance. Make no analytics network request before acceptance.
+- Keep the consent gate opt-in: load no analytics script and make no analytics request before explicit acceptance.
 - Respect Global Privacy Control and Do Not Track. When either signal is present, hide the notice, do not load analytics and ignore a stored grant.
 - Store the choice in `localStorage` under `site-analytics-consent`. Show a non-blocking notice in the site language. Give every self-hosted gate a persistent control in the site language that reopens the notice and changes the choice. Do not link to a privacy policy page until one exists.
 - Sanitize `page_location` and `page_referrer` to origin and pathname. Remove query strings and fragments before sending. Omit a value when it cannot be parsed.
@@ -48,7 +48,7 @@ Read the repository instructions, its publishing guide and its analytics tests b
 - Verify Search Console on the property selector and Sitemaps page. Confirm that every expected domain and child property is present and verified, no property remains unverified and each site sitemap submitted successfully on its parent and child. Confirm that the GA4 Search Console links show a matching row for every web stream. The church host has no sitemap.
 - Verify production in a fresh browser profile or context. Before consent, confirm no gtag script and no analytics request. After consent, confirm `page_view` and `scroll` collect requests carry sanitized `dl` and `dr`, plus `npa=1`, `ngs=1` and `tt=internal`. Confirm the data layer carries the privacy configuration. Check GA4 Realtime and DebugView, and record what you observed. DebugView can omit a debug device even when Realtime receives the event. Report the gap instead of inferring success.
 - Keep unit and browser tests for acceptance, refusal, GPC and DNT, reopening, URL sanitization, one page view per navigation and the build without a measurement ID. Run the repository validation command.
-- Record provider changes in the private workspace audit record where one exists. Include the resource, actor, UTC time, change, verification, recovery and public evidence URL. Regenerate and validate the audit report. Do not put verification tokens, raw IPs, account identifiers or local paths in tracked files or logs.
+- Record provider changes in the operator's audit record where one exists, with the resource, actor, UTC time, change, verification, recovery and public evidence URL. Do not put verification tokens, raw IPs, account identifiers or local paths in tracked files or logs.
 
 ## Adding or changing a site
 
@@ -58,4 +58,4 @@ Read the repository instructions, its publishing guide and its analytics tests b
 4. Create or update the Google tag container, internal traffic rule and automatic event URL configuration.
 5. Implement the consent gate in the site repository and keep collection off in tests and previews.
 6. Merge and release the site change. Verify consent, requests and GA4 reports on the production host. Enable the production measurement ID only after that check.
-7. Update the workspace analytics guide, property records and audit ledger after observing the result.
+7. Update the operator's analytics guide, property records and audit ledger after observing the result.
