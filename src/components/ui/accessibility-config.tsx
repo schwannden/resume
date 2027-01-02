@@ -12,6 +12,7 @@ export function AccessibilityConfig() {
   const { theme, setTheme } = useTheme()
   const { fontSize, setFontSize } = useFontSize()
   const dropdownRef = React.useRef<HTMLDivElement>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
 
   const themeOptions = [
     {
@@ -31,8 +32,10 @@ export function AccessibilityConfig() {
     },
   ]
 
-  // Close dropdown when clicking outside
+  // Close the popover on outside click or Escape and return focus to the trigger.
   React.useEffect(() => {
+    if (!open) return
+
     const handleClickOutside = (event: MouseEvent) => {
       if (
         dropdownRef.current &&
@@ -41,22 +44,29 @@ export function AccessibilityConfig() {
         setOpen(false)
       }
     }
-
-    if (open) {
-      document.addEventListener("mousedown", handleClickOutside)
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false)
+        triggerRef.current?.focus()
+      }
     }
 
+    document.addEventListener("mousedown", handleClickOutside)
+    document.addEventListener("keydown", handleKeyDown)
     return () => {
       document.removeEventListener("mousedown", handleClickOutside)
+      document.removeEventListener("keydown", handleKeyDown)
     }
   }, [open])
 
   return (
     <div className="relative" ref={dropdownRef}>
       <Button
+        ref={triggerRef}
         variant="ghost"
         size="icon"
         aria-label="Open accessibility settings"
+        aria-expanded={open}
         className="text-foreground/60 hover:text-foreground transition-colors"
         onClick={() => setOpen(!open)}
       >

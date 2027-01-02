@@ -58,10 +58,14 @@ export default function ContributionsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen bg-background focus:outline-none"
+    >
       <div className="container mx-auto px-4 py-8">
         {/* Header with Professional Summary */}
-        <section className="text-center mb-12">
+        <section id="overview" className="text-center mb-12">
           <h1 className="text-4xl font-bold text-foreground mb-4">
             Open Source Community
           </h1>
@@ -71,7 +75,7 @@ export default function ContributionsPage() {
         </section>
 
         {/* Open Source Contributions by Category */}
-        <section className="mb-12">
+        <section id="projects" className="mb-12">
           <div className="max-w-4xl mx-auto bg-card rounded-lg shadow-sm p-6">
             <h3 className="text-2xl font-semibold text-card-foreground mb-8">
               Open Source Projects & Contributions
@@ -125,7 +129,7 @@ export default function ContributionsPage() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   aria-label={`Open ${contribution.name}`}
-                                  className="text-primary hover:opacity-80 text-sm"
+                                  className="inline-flex size-6 flex-shrink-0 items-center justify-center text-primary hover:opacity-80"
                                 >
                                   <ExternalLink className="w-4 h-4" />
                                 </a>
@@ -169,7 +173,7 @@ export default function ContributionsPage() {
         </section>
 
         {/* Additional GitHub Contributions */}
-        <section className="mb-12">
+        <section id="github-contributions" className="mb-12">
           <div className="max-w-4xl mx-auto bg-card rounded-lg shadow-sm p-6">
             <h3 className="text-2xl font-semibold text-card-foreground mb-4">
               Additional GitHub Contributions
@@ -187,7 +191,7 @@ export default function ContributionsPage() {
                   href={contribution.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:scale-105 transition-transform"
+                  className="inline-flex min-h-6 items-center hover:scale-105 transition-transform"
                 >
                   <Badge
                     variant="outline"
@@ -202,7 +206,7 @@ export default function ContributionsPage() {
         </section>
 
         {/* Call to Action */}
-        <section className="text-center">
+        <section id="contact" className="text-center">
           <div className="max-w-2xl mx-auto bg-card rounded-lg shadow-sm p-6">
             <h3 className="text-2xl font-semibold text-card-foreground mb-4">
               Let&apos;s Collaborate
@@ -215,7 +219,7 @@ export default function ContributionsPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
               <a
                 href={`mailto:${resumeData.email}`}
-                className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 transition-colors"
               >
                 Get In Touch
               </a>

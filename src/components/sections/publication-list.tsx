@@ -85,7 +85,7 @@ export function PublicationList({ mode = "highlight" }: PublicationListProps) {
         {mode === "highlight" && (
           <a
             href="/speaking"
-            className="text-primary hover:underline text-sm font-medium"
+            className="inline-flex min-h-6 items-center text-primary hover:underline text-sm font-medium"
           >
             View all publications →
           </a>
@@ -127,7 +127,7 @@ export function PublicationList({ mode = "highlight" }: PublicationListProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Open ${pub.title}`}
-                            className="flex-shrink-0 text-primary hover:opacity-80 text-sm"
+                            className="inline-flex size-6 flex-shrink-0 items-center justify-center text-primary hover:opacity-80"
                           >
                             <ExternalLink className="w-4 h-4" />
                           </a>

@@ -22,6 +22,33 @@ function trackExternal(page: Page, baseURL: string) {
   return external
 }
 
+const pageAnchors = {
+  "/": [
+    "profile",
+    "summary",
+    "experience",
+    "speaking",
+    "skills",
+    "publications",
+    "contributions",
+    "education",
+    "contact",
+  ],
+  "/speaking/": [
+    "overview",
+    "engagements",
+    "publications",
+    "english-proficiency",
+    "contact",
+  ],
+  "/contributions/": [
+    "overview",
+    "projects",
+    "github-contributions",
+    "contact",
+  ],
+} as const
+
 test.beforeEach(async ({ context, baseURL }) => {
   await context.route("**/*", (route) =>
     new URL(route.request().url()).origin === baseURL
@@ -154,6 +181,11 @@ test("keyboard navigation and saved accessibility settings", async ({
     name: "Open accessibility settings",
   })
   await settings.press("Enter")
+  await expect(page.getByRole("button", { name: "Light" })).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("button", { name: "Light" })).toHaveCount(0)
+  await expect(settings).toBeFocused()
+  await settings.press("Enter")
   await page.keyboard.press("Tab")
   await expect(page.getByRole("button", { name: "Light" })).toBeFocused()
   await page.keyboard.press("Tab")
@@ -180,6 +212,155 @@ test("keyboard navigation and saved accessibility settings", async ({
   await navigation.getByRole("link", { name: /^Speaking/ }).press("Enter")
   await expect(page).toHaveURL("/speaking/")
   await expect(page.locator("h1")).toHaveText("Speaking & Publications")
+})
+
+test("skip link is the first focusable control and moves focus to main", async ({
+  page,
+}) => {
+  for (const path of [...Object.keys(pageAnchors), "/missing/page/"]) {
+    await page.goto(path)
+    await page.keyboard.press("Tab")
+    const skip = page.getByRole("link", { name: "Skip to content" })
+    await expect(skip, path).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(page.locator("main"), path).toBeFocused()
+    await expect(page).toHaveURL(
+      (url) => url.pathname === path && url.hash === "#main-content"
+    )
+  }
+})
+
+test("pages expose stable section anchors that deep links reach", async ({
+  page,
+}) => {
+  for (const [path, ids] of Object.entries(pageAnchors)) {
+    await page.goto(path)
+    const state = await page.evaluate(
+      (anchors) => {
+        const allIds = [...document.querySelectorAll("[id]")].map((el) => el.id)
+        return {
+          duplicates: allIds.filter(
+            (id, index) => allIds.indexOf(id) !== index
+          ),
+          main: document.querySelectorAll("main#main-content").length,
+          sections: anchors.map((id) => {
+            const matches = document.querySelectorAll(`#${id}`)
+            return { id, count: matches.length, tag: matches[0]?.tagName }
+          }),
+          hashTargets: [...document.querySelectorAll('a[href^="#"]')].map(
+            (link) => link.getAttribute("href")!.slice(1)
+          ),
+          existing: allIds,
+        }
+      },
+      [...ids]
+    )
+    expect(state.duplicates, path).toEqual([])
+    expect(state.main, path).toBe(1)
+    for (const section of state.sections) {
+      expect(section.count, `${path}#${section.id}`).toBe(1)
+      expect(section.tag, `${path}#${section.id}`).toBe("SECTION")
+    }
+    for (const target of state.hashTargets) {
+      expect(state.existing, `${path} #${target}`).toContain(target)
+    }
+  }
+
+  for (const [path, ids] of Object.entries(pageAnchors)) {
+    const target = ids[1]
+    await page.goto(`${path}#${target}`)
+    await expect
+      .poll(() => page.evaluate(() => document.querySelector(":target")?.id))
+      .toBe(target)
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const element = document.querySelector(":target")
+          const header = document.querySelector("header")
+          if (!element || !header) return false
+          const top = element.getBoundingClientRect().top
+          return top >= header.getBoundingClientRect().bottom - 1 && top <= 120
+        })
+      )
+      .toBe(true)
+  }
+})
+
+test("tap targets are at least 24x24 CSS px without scaling icons", async ({
+  page,
+  isMobile,
+}) => {
+  const measure = (selector: string) =>
+    page.evaluate((scope) => {
+      return [...document.querySelectorAll(scope)].flatMap((element) => {
+        const style = getComputedStyle(element)
+        const rect = element.getBoundingClientRect()
+        if (
+          style.display === "none" ||
+          style.visibility === "hidden" ||
+          style.opacity === "0" ||
+          rect.width === 0 ||
+          rect.height === 0
+        ) {
+          return []
+        }
+        const name = (
+          element.getAttribute("aria-label") ??
+          element.textContent ??
+          ""
+        )
+          .trim()
+          .replace(/\s+/g, " ")
+          .slice(0, 40)
+        return [{ name, width: rect.width, height: rect.height }]
+      })
+    }, selector)
+
+  for (const path of [...Object.keys(pageAnchors), "/missing/page/"]) {
+    await page.goto(path)
+    for (const target of await measure(
+      'a[href], button, input, select, textarea, [role="button"], [role="link"]'
+    )) {
+      expect(target.width, `${path} ${target.name}`).toBeGreaterThanOrEqual(24)
+      expect(target.height, `${path} ${target.name}`).toBeGreaterThanOrEqual(24)
+    }
+    const iconLinks = page.locator('a[aria-label^="Open "]')
+    for (let index = 0; index < (await iconLinks.count()); index++) {
+      const box = await iconLinks.nth(index).boundingBox()
+      expect(box?.width, `${path} icon link ${index}`).toBeGreaterThanOrEqual(
+        24
+      )
+      expect(box?.height, `${path} icon link ${index}`).toBeGreaterThanOrEqual(
+        24
+      )
+      const icon = await iconLinks.nth(index).locator("svg").boundingBox()
+      expect(icon?.width, `${path} icon ${index}`).toBeLessThanOrEqual(16)
+      expect(icon?.height, `${path} icon ${index}`).toBeLessThanOrEqual(16)
+    }
+  }
+
+  await page.goto("/")
+  const github = page.getByRole("link", { name: "GitHub repository" })
+  await expect(github).toBeVisible()
+  const githubBox = await github.boundingBox()
+  expect(githubBox?.width).toBeGreaterThanOrEqual(24)
+  expect(githubBox?.height).toBeGreaterThanOrEqual(24)
+  const githubIcon = await github.locator("svg").boundingBox()
+  expect(githubIcon?.width).toBe(20)
+  expect(githubIcon?.height).toBe(20)
+
+  if (isMobile) {
+    await page.getByRole("button", { name: "Open navigation menu" }).click()
+    await expect(page.getByRole("dialog")).toBeVisible()
+    for (const target of await measure(
+      '[role="dialog"] a[href], [role="dialog"] button'
+    )) {
+      expect(target.width, `dialog ${target.name}`).toBeGreaterThanOrEqual(24)
+      expect(target.height, `dialog ${target.name}`).toBeGreaterThanOrEqual(24)
+    }
+    await page.getByRole("button", { name: "Close" }).click()
+    await expect(page.getByRole("dialog")).toBeHidden()
+  }
 })
 
 test.describe("analytics consent", () => {
@@ -319,6 +500,18 @@ test.describe("analytics consent", () => {
     await settings.click()
     await expect(notice).toBeVisible()
     await expect(settings).toBeHidden()
+    await expect(
+      notice.getByRole("button", { name: "Allow analytics" })
+    ).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(notice).toBeHidden()
+    await expect(settings).toBeVisible()
+    await expect(settings).toBeFocused()
+    expect(
+      await page.evaluate(() => localStorage.getItem("site-analytics-consent"))
+    ).toBe("denied")
+    await settings.click()
+    await expect(notice).toBeVisible()
     await expect(
       notice.getByRole("button", { name: "Allow analytics" })
     ).toBeFocused()

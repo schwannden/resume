@@ -27,10 +27,14 @@ export const metadata: Metadata = {
 
 export default function SpeakingPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen bg-background focus:outline-none"
+    >
       <div className="container mx-auto px-4 py-8">
         {/* Header with Professional Summary */}
-        <section className="text-center mb-12">
+        <section id="overview" className="text-center mb-12">
           <h1 className="text-4xl font-bold text-foreground mb-4">
             Speaking & Publications
           </h1>
@@ -74,17 +78,17 @@ export default function SpeakingPage() {
         </section>
 
         {/* Speaking Engagements - Full Mode */}
-        <section className="mb-12">
+        <section id="engagements" className="mb-12">
           <SpeakingHighlights mode="full" />
         </section>
 
         {/* Publications & Writings - Full Mode */}
-        <section className="mb-12">
+        <section id="publications" className="mb-12">
           <PublicationList mode="full" />
         </section>
 
         {/* English Proficiency */}
-        <section className="mb-12">
+        <section id="english-proficiency" className="mb-12">
           <div className="max-w-4xl mx-auto bg-card rounded-lg shadow-sm p-6">
             <h3 className="text-2xl font-semibold text-card-foreground mb-6">
               English Proficiency
@@ -111,7 +115,7 @@ export default function SpeakingPage() {
                   >
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-start gap-2">
-                        <Award className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
+                        <Award className="w-5 h-5 text-warning mt-0.5 flex-shrink-0" />
                         <div className="flex-1">
                           <h4 className="font-medium text-card-foreground">
                             {award.title}
@@ -141,7 +145,7 @@ export default function SpeakingPage() {
         </section>
 
         {/* Call to Action */}
-        <section className="text-center">
+        <section id="contact" className="text-center">
           <div className="max-w-2xl mx-auto bg-card rounded-lg shadow-sm p-6">
             <h3 className="text-2xl font-semibold text-card-foreground mb-4">
               Let&apos;s Connect
@@ -154,7 +158,7 @@ export default function SpeakingPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
               <a
                 href={`mailto:${resumeData.email}`}
-                className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 transition-colors"
               >
                 Get In Touch
               </a>

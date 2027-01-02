@@ -42,7 +42,7 @@ export function Header() {
               key={link.href}
               href={link.href}
               className={cn(
-                "transition-colors hover:text-foreground/80",
+                "inline-flex min-h-6 items-center transition-colors hover:text-foreground/80",
                 pathname === link.href
                   ? "text-foreground"
                   : "text-foreground/60"
@@ -57,7 +57,7 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub repository"
-            className="text-foreground/60 hover:text-foreground transition-colors"
+            className="inline-flex size-6 items-center justify-center text-foreground/60 hover:text-foreground transition-colors"
           >
             <GithubIcon className="h-5 w-5" />
           </a>
@@ -71,7 +71,7 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub repository"
-            className="text-foreground/60 hover:text-foreground transition-colors"
+            className="inline-flex size-6 items-center justify-center text-foreground/60 hover:text-foreground transition-colors"
           >
             <GithubIcon className="h-5 w-5" />
           </a>

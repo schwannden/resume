@@ -82,7 +82,7 @@ export function ContributionList({
           {mode === "highlight" && (
             <a
               href="/contributions"
-              className="text-primary hover:underline text-sm font-medium"
+              className="inline-flex min-h-6 items-center text-primary hover:underline text-sm font-medium"
             >
               View all contributions →
             </a>
@@ -136,7 +136,7 @@ export function ContributionList({
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Open ${contribution.name}`}
-                              className="text-primary hover:opacity-80 flex-shrink-0"
+                              className="inline-flex size-6 flex-shrink-0 items-center justify-center text-primary hover:opacity-80"
                             >
                               <ExternalLink className="w-3 h-3" />
                             </a>
@@ -197,7 +197,7 @@ export function ContributionList({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Open ${contribution.name}`}
-                                className="text-primary hover:opacity-80"
+                                className="inline-flex size-6 flex-shrink-0 items-center justify-center text-primary hover:opacity-80"
                               >
                                 <ExternalLink
                                   className={
@@ -311,7 +311,7 @@ export function ContributionList({
                 href={contribution.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:scale-105 transition-transform"
+                className="inline-flex min-h-6 items-center hover:scale-105 transition-transform"
               >
                 <Badge
                   variant="outline"
@@ -327,7 +327,7 @@ export function ContributionList({
               href="https://github.com/schwannden"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
+              className="px-6 py-2 bg-foreground text-background rounded-lg hover:bg-foreground/90 transition-colors"
             >
               View All on GitHub
             </a>

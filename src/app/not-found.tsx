@@ -3,7 +3,11 @@ import { siteConfig } from "../../resume.config"
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-background flex items-center justify-center">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen bg-background flex items-center justify-center focus:outline-none"
+    >
       <div className="text-center">
         <div className="mb-8">
           <h1 className="text-6xl font-bold text-muted-foreground mb-4">404</h1>
@@ -19,7 +23,7 @@ export default function NotFound() {
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="inline-block px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 transition-colors"
           >
             Back to Resume
           </Link>
@@ -27,7 +31,7 @@ export default function NotFound() {
           <div className="flex justify-center space-x-4 text-sm text-muted-foreground">
             <Link
               href={`mailto:${siteConfig.social.email}`}
-              className="hover:text-foreground transition-colors"
+              className="inline-flex min-h-6 items-center hover:text-foreground transition-colors"
             >
               Contact Me
             </Link>
@@ -36,7 +40,7 @@ export default function NotFound() {
               href={siteConfig.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
+              className="inline-flex min-h-6 items-center hover:text-foreground transition-colors"
             >
               LinkedIn
             </Link>
@@ -45,7 +49,7 @@ export default function NotFound() {
               href={siteConfig.social.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
+              className="inline-flex min-h-6 items-center hover:text-foreground transition-colors"
             >
               GitHub
             </Link>

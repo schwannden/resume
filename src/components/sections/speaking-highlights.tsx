@@ -99,7 +99,7 @@ export function SpeakingHighlights({
                       href={talk.materials.slides}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-primary hover:underline text-sm"
+                      className="inline-flex min-h-6 items-center gap-1 text-primary hover:underline text-sm"
                     >
                       <ExternalLink className="w-3 h-3" />
                       Slides
@@ -110,7 +110,7 @@ export function SpeakingHighlights({
                       href={talk.materials.video}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-primary hover:underline text-sm"
+                      className="inline-flex min-h-6 items-center gap-1 text-primary hover:underline text-sm"
                     >
                       <ExternalLink className="w-3 h-3" />
                       Video
@@ -121,7 +121,7 @@ export function SpeakingHighlights({
                       href={talk.materials.coverage}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-primary hover:underline text-sm"
+                      className="inline-flex min-h-6 items-center gap-1 text-primary hover:underline text-sm"
                     >
                       <ExternalLink className="w-3 h-3" />
                       Coverage

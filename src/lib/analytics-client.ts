@@ -107,12 +107,15 @@ export function initAnalyticsConsent(
     "[data-analytics-decline]"
   )
 
+  let reopened = false
+
   const showNotice = (visible: boolean): void => {
     banner.hidden = !visible
     if (settings) settings.hidden = visible
   }
 
   const decide = (consent: AnalyticsConsent): void => {
+    reopened = false
     writeConsent(win, consent)
     showNotice(false)
     if (consent === "granted") loadAnalytics(id, win, doc)
@@ -138,7 +141,15 @@ export function initAnalyticsConsent(
   accept?.addEventListener("click", () => decide("granted"))
   decline?.addEventListener("click", () => decide("denied"))
   settings?.addEventListener("click", () => {
+    reopened = true
     showNotice(true)
     accept?.focus()
+  })
+  doc.addEventListener("keydown", (event: KeyboardEvent) => {
+    if (event.key === "Escape" && reopened && !banner.hidden) {
+      reopened = false
+      showNotice(false)
+      settings?.focus()
+    }
   })
 }
