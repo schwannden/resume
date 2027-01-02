@@ -207,6 +207,8 @@ function makeConsentEnv(options: ConsentOptions = {}) {
     accept?: () => void
     decline?: () => void
     settingsClick?: () => void
+    settingsFocused?: boolean
+    keydown?: (event: KeyboardEvent) => void
     focused?: boolean
   } = { storage: new Map(), appended: [] }
   if (options.stored !== undefined) {
@@ -227,6 +229,9 @@ function makeConsentEnv(options: ConsentOptions = {}) {
   }
   const settings = {
     hidden: true,
+    focus: () => {
+      state.settingsFocused = true
+    },
     addEventListener: (_type: string, listener: () => void) => {
       state.settingsClick = listener
     },
@@ -246,6 +251,12 @@ function makeConsentEnv(options: ConsentOptions = {}) {
         : selector === "[data-analytics-settings]"
           ? settings
           : null,
+    addEventListener: (
+      type: string,
+      listener: (event: KeyboardEvent) => void
+    ) => {
+      if (type === "keydown") state.keydown = listener
+    },
     createElement: () => ({}),
     head: {
       appendChild: (element: { async?: boolean; src?: string }) =>
@@ -320,6 +331,28 @@ describe("initAnalyticsConsent", () => {
     expect(resolveConsent(env.win)).toBe("denied")
     expect(env.state.appended).toHaveLength(1)
     expect(disableFlag(env.win)).toBe(true)
+  })
+
+  test("dismisses the reopened notice with Escape without changing the decision", () => {
+    const env = makeConsentEnv()
+    initAnalyticsConsent(env.doc, env.win)
+    env.state.decline?.()
+    env.state.settingsClick?.()
+    expect(env.banner.hidden).toBe(false)
+    expect(env.settings.hidden).toBe(true)
+
+    env.state.keydown?.({ key: "Escape" } as KeyboardEvent)
+    expect(env.banner.hidden).toBe(true)
+    expect(env.settings.hidden).toBe(false)
+    expect(env.state.settingsFocused).toBe(true)
+    expect(resolveConsent(env.win)).toBe("denied")
+    expect(env.state.appended).toEqual([])
+    expect(disableFlag(env.win)).toBe(true)
+
+    const firstVisit = makeConsentEnv()
+    initAnalyticsConsent(firstVisit.doc, firstVisit.win)
+    firstVisit.state.keydown?.({ key: "Escape" } as KeyboardEvent)
+    expect(firstVisit.banner.hidden).toBe(false)
   })
 
   test("honours a stored decision on later page views", () => {

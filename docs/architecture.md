@@ -18,3 +18,15 @@ The header switches between desktop links and a mobile sheet. Client components 
 `next.config.js` keeps static export, trailing slashes and unoptimized images. `wrangler.json` serves `out/` directly, without a Worker script. Unknown pages use `404.html`. The config contains no domain routes and disables both workers.dev and preview URLs.
 
 `public/_redirects` sends `/resume`, `/speaking` and `/contributions` to their trailing-slash paths with 301 responses, including query strings. `public/_headers` sets `Cache-Control: no-transform` on the homepage alone to keep the contact address intact.
+
+## Keyboard access and anchors
+
+The layout renders a `Skip to content` link before the header. It is the first focusable control, stays off-screen until focused and targets the `main#main-content` landmark (`tabIndex={-1}`) rendered on every page, including the 404 page. Each page exposes stable section ids so deep links land below the sticky header (`scroll-margin-top: 5rem`):
+
+| Page              | Section anchors                                                                                                            |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `/`               | `#profile`, `#summary`, `#experience`, `#speaking`, `#skills`, `#publications`, `#contributions`, `#education`, `#contact` |
+| `/speaking/`      | `#overview`, `#engagements`, `#publications`, `#english-proficiency`, `#contact`                                           |
+| `/contributions/` | `#overview`, `#projects`, `#github-contributions`, `#contact`                                                              |
+
+Every visible link and button is at least 24×24 CSS px; icon-only links keep their original glyph sizes and centre the icon within the larger hit area. The accessibility settings popover and the reopened analytics consent notice close on Escape and return focus to their trigger.

@@ -55,6 +55,7 @@ export function ThemeProvider({ children, ...props }) {
   --popover: 0 0% 100%;
   --popover-foreground: 222.2 84% 4.9%;
   --primary: 221.2 83.2% 53.3%;
+  --warning: 41 96% 36%;
   --muted-foreground: 215.4 16.3% 46.9%;
   --accent: 210 40% 96%;
   --border: 214.3 31.8% 91.4%;
@@ -69,6 +70,7 @@ export function ThemeProvider({ children, ...props }) {
   --popover: 222.2 84% 4.9%;
   --popover-foreground: 210 40% 98%;
   --primary: 217.2 91.2% 59.8%;
+  --warning: 45 93% 56%;
   --muted-foreground: 215 20.2% 65.1%;
   --accent: 217.2 32.6% 17.5%;
   --border: 217.2 32.6% 17.5%;
@@ -91,6 +93,7 @@ className = "text-foreground" // Primary text (page titles)
 className = "text-card-foreground" // Text within cards
 className = "text-muted-foreground" // Secondary/muted text
 className = "text-popover-foreground" // Text in dropdowns
+className = "text-warning" // Amber accent (award icon)
 
 // Borders & Interactive
 className = "border-border" // General borders
@@ -213,3 +216,15 @@ function MyComponent() {
 - Keep dropdown/popup backgrounds solid (avoid transparency)
 - Use consistent hover states across all interactive elements
 - Prioritize accessibility over visual complexity
+
+## Accent colour decisions
+
+The 2027-01-01 UI audit follow-up (`auto-008`) reviewed the remaining hard-coded accent classes against this guide. Only accents that map to the semantic palette were migrated; purely decorative accents that render the same in both themes stay raw palette classes so the visual design does not change. Contrast ratios are computed against the white light card (`#ffffff`) and the dark background (`#020817`).
+
+| Class and usage                                                                                                         | Decision                                                             | Rationale                                                                                                                                                                                                                                                                                                                                                                                           |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bg-blue-600 text-white hover:bg-blue-700` CTA links (home, speaking, contributions, 404)                               | Migrated to `bg-primary text-primary-foreground hover:bg-primary/95` | Matches the Button default variant. Text contrast is 5.17:1 in light and 5.44:1 in dark; the hover tint stays at 4.53:1 light and 5.00:1 dark (`hover:bg-primary/90` would drop light-theme hover contrast to 4.15:1).                                                                                                                                                                              |
+| `bg-gray-900 text-white hover:bg-gray-800` full-mode GitHub button                                                      | Migrated to `bg-foreground text-background hover:bg-foreground/90`   | Keeps the dark button in light mode and inverts it to a light button on the dark background. The button surface was 1.13:1 against the dark background; the semantic pair gives 20.01:1 light and 19.12:1 dark text contrast (16.14:1 and 15.38:1 on hover).                                                                                                                                        |
+| `text-yellow-600` award icon (speaking)                                                                                 | Migrated to `text-warning` with the new `--warning` token            | No existing semantic token carried the amber accent. The token keeps the amber hue in both palettes and raises icon contrast from 2.94:1 to 3.60:1 on light cards and from 6.81:1 to 12.18:1 on the dark background.                                                                                                                                                                                |
+| `border-*-500` accent bars (experience, talks, projects, education, volunteer) and the `bg-blue-500` publication bullet | Kept as raw decorative palette classes                               | These 4px bars and dots are decorative and carry no information; every item is labelled by its heading and text. They render identically in both themes. The semantic `destructive` token becomes a dark red in dark mode (about 1.8:1 on the dark background), no semantic tokens exist for the other hues, and collapsing them to one token would remove the colour coding and change the design. |
+| Badge pastel colours (`bg-*-100 text-*-800`)                                                                            | Unchanged in this pass                                               | Light pills with dark text stay readable in both themes; a badge token pass is separate work.                                                                                                                                                                                                                                                                                                       |

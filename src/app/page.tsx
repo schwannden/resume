@@ -27,10 +27,14 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <main className="min-h-screen bg-background">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="min-h-screen bg-background focus:outline-none"
+      >
         <div className="container mx-auto px-4 py-8">
           {/* Header Section */}
-          <section className="text-center mb-12">
+          <section id="profile" className="text-center mb-12">
             <h1 className="text-4xl font-bold text-foreground mb-4">
               {resumeData.name}
             </h1>
@@ -44,7 +48,7 @@ export default function HomePage() {
           </section>
 
           {/* Professional Summary */}
-          <section className="mb-12">
+          <section id="summary" className="mb-12">
             <div className="max-w-4xl mx-auto bg-card rounded-lg shadow-sm p-6">
               <h3 className="text-2xl font-semibold text-card-foreground mb-4">
                 Professional Summary
@@ -56,7 +60,7 @@ export default function HomePage() {
           </section>
 
           {/* Experience Section */}
-          <section className="mb-12">
+          <section id="experience" className="mb-12">
             <div className="max-w-4xl mx-auto bg-card rounded-lg shadow-sm p-6">
               <h3 className="text-2xl font-semibold text-card-foreground mb-6">
                 Work Experience
@@ -97,12 +101,12 @@ export default function HomePage() {
           </section>
 
           {/* Speaking Highlights Section */}
-          <section className="mb-12">
+          <section id="speaking" className="mb-12">
             <SpeakingHighlights mode="highlight" />
           </section>
 
           {/* Skills Section */}
-          <section className="mb-12">
+          <section id="skills" className="mb-12">
             <div className="max-w-4xl mx-auto bg-card rounded-lg shadow-sm p-6">
               <h3 className="text-2xl font-semibold text-card-foreground mb-4">
                 Technical Skills
@@ -127,7 +131,7 @@ export default function HomePage() {
           </section>
 
           {/* Publications & Writings Section */}
-          <section className="mb-12">
+          <section id="publications" className="mb-12">
             <div className="max-w-4xl mx-auto bg-card rounded-lg shadow-sm p-6 text-center">
               <h3 className="text-2xl font-semibold text-card-foreground mb-4">
                 Publications & Writings
@@ -139,7 +143,7 @@ export default function HomePage() {
               </p>
               <a
                 href="/speaking"
-                className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors inline-flex items-center gap-2"
+                className="px-8 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 transition-colors inline-flex items-center gap-2"
               >
                 View Speaking & Publications
                 <svg
@@ -160,12 +164,12 @@ export default function HomePage() {
           </section>
 
           {/* Open Source Contributions Section */}
-          <section className="mb-12">
+          <section id="contributions" className="mb-12">
             <ContributionList mode="highlight" />
           </section>
 
           {/* Education & Volunteer Section */}
-          <section className="mb-12">
+          <section id="education" className="mb-12">
             <div className="max-w-4xl mx-auto bg-card rounded-lg shadow-sm p-6">
               <h3 className="text-2xl font-semibold text-card-foreground mb-6">
                 Education & Volunteer Experience
@@ -229,7 +233,7 @@ export default function HomePage() {
           </section>
 
           {/* Contact Section */}
-          <section className="text-center">
+          <section id="contact" className="text-center">
             <div className="max-w-2xl mx-auto bg-card rounded-lg shadow-sm p-6">
               <h3 className="text-2xl font-semibold text-card-foreground mb-4">
                 Let&apos;s Connect
@@ -237,7 +241,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
                 <a
                   href={`mailto:${resumeData.email}`}
-                  className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 transition-colors"
                 >
                   Send Email
                 </a>

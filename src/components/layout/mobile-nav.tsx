@@ -76,7 +76,7 @@ export function MobileNav() {
             <div className="flex justify-center gap-4 mt-2">
               <a
                 href="mailto:schwannden@gmail.com"
-                className="text-xs text-primary hover:underline"
+                className="inline-flex min-h-6 items-center text-xs text-primary hover:underline"
               >
                 Email
               </a>
@@ -84,7 +84,7 @@ export function MobileNav() {
                 href="https://www.linkedin.com/in/schwannden/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-primary hover:underline"
+                className="inline-flex min-h-6 items-center text-xs text-primary hover:underline"
               >
                 LinkedIn
               </a>
@@ -92,7 +92,7 @@ export function MobileNav() {
                 href="https://github.com/schwannden"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-primary hover:underline"
+                className="inline-flex min-h-6 items-center text-xs text-primary hover:underline"
               >
                 GitHub
               </a>
